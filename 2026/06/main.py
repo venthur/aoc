@@ -20,16 +20,28 @@ def task1(fn):
                 neighbours[i].add(k)
 
     while len(neighbours) > 1:
+        print(neighbours)
+        print()
+        # get all border nodes, these are the ones that have less than 4
+        # neighbours
+        minn = min([len(v) for _, v in neighbours.items()])
+        border = [k for k, v in neighbours.items() if len(v) == minn]
+        print(border)
+        if not border:
+            break
 
-    res = 0
-    node = None
-    for k, v in neighbours.items():
-        if len(v) >= res:
-            print(k, v)
-            node = k
-            res = len(v)
+        # remove them
+        for n in border:
+            neighbours.pop(n)
 
-    return node
+        for k, v in neighbours.items():
+            neighbours[k] -= set(border)
+
+        print(neighbours)
+        print()
+
+
+    return list(neighbours.keys())[0]
 
 
 
