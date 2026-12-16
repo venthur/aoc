@@ -7,7 +7,6 @@ def bfs(graph, node):
     queue.append((node, 0))
     while queue:
         n, i = queue.popleft()
-        print(i)
         for neighbor in graph[n]:
             if neighbor not in explored:
                 explored.add(neighbor)
@@ -22,6 +21,11 @@ def task1(fn):
             a = int(a)
             rest = [int(i) for i in rest.split(',')]
             graph[a] = rest
+            for r in rest:
+                if r not in graph:
+                    graph[r] = [a]
+                else:
+                    graph[r].append(a)
 
     neighbours = dict()
     for k, v in graph.items():
@@ -41,7 +45,6 @@ def task1(fn):
         if lowest is None or max_dist < lowest:
             lowest = max_dist
             node = k
-
 
     return node
 
