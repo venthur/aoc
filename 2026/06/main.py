@@ -1,3 +1,19 @@
+from collections import deque
+
+def bfs(graph, node):
+    queue = deque()
+    explored = set()
+    explored.add(node)
+    queue.append((node, 0))
+    while queue:
+        n, i = queue.popleft()
+        print(i)
+        for neighbor in graph[n]:
+            if neighbor not in explored:
+                explored.add(neighbor)
+                queue.append((neighbor, i+1))
+    return i
+
 def task1(fn):
     graph = dict()
     with open(fn) as fh:
@@ -19,31 +35,15 @@ def task1(fn):
             else:
                 neighbours[i].add(k)
 
-    while len(neighbours) > 1:
-        print(neighbours)
-        print()
-        # get all border nodes, these are the ones that have less than 4
-        # neighbours
-        minn = min([len(v) for _, v in neighbours.items()])
-        border = [k for k, v in neighbours.items() if len(v) == minn]
-        print(border)
-        if not border:
-            break
-
-        # remove them
-        for n in border:
-            neighbours.pop(n)
-
-        for k, v in neighbours.items():
-            neighbours[k] -= set(border)
-
-        print(neighbours)
-        print()
+    lowest, node = None, None
+    for k, _ in graph.items():
+        max_dist = bfs(graph, k)
+        if lowest is None or max_dist < lowest:
+            lowest = max_dist
+            node = k
 
 
-    return list(neighbours.keys())[0]
-
-
+    return node
 
 
 assert task1('test_input.txt') == 6
